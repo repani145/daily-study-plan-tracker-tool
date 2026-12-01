@@ -1,0 +1,31 @@
+{
+  "categories": [
+    {
+      "name": "JUST-REVISE",
+      "items": [
+        "ITEM-1",
+        "ITEM3",
+        "ITEM2",
+        "ITEM4"
+      ]
+    },
+    {
+      "name": "CATEGORY-B",
+      "items": [
+        "ITEM-1",
+        "ITEM3",
+        "ITEM2",
+        "ITEM4"
+      ]
+    },
+    {
+      "name": "CATEGORY-C",
+      "items": [
+        "ITEM-1",
+        "ITEM3",
+        "ITEM2",
+        "ITEM4"
+      ]
+    }
+  ]
+}

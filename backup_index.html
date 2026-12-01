@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Total Topics</title>
+  <style>
+    :root {
+      --navy: #0c3768;
+      --blue: #1768ad;
+      --ink: #102f54;
+      --pale-blue: #e8f3ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(8px, 2vw, 24px);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #eaf4ff;
+    }
+
+    /* Base artwork styling preserved from your original code */
+    .poster {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 1648px);
+      aspect-ratio: 1648 / 927;
+      min-height: 650px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: url("./abc.jpg") center / 100% 100% no-repeat;
+      border-radius: 14px;
+      box-shadow: 0 16px 42px rgba(20, 57, 98, .18);
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, .40);
+    }
+
+    .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4.2% 5.4% 4.2%;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spacer {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 9px 28px 11px;
+      color: #fff;
+      background: linear-gradient(110deg, #247bc1, #0b3567 78%);
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(13, 55, 101, .24);
+      text-align: center;
+      font-size: clamp(19px, 2.5vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.18);
+    }
+
+    .top-controls {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 999px;
+      background: linear-gradient(115deg, #237bc0 0%, #0b3568 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(13, 55, 101, .22);
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .categories {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.4%;
+      margin-top: 3%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .category {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      border: 2px solid #77b7ed;
+      border-radius: 17px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 8px 20px rgba(19, 65, 112, .20);
+    }
+
+    .category h2 {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 66px;
+      margin: 0;
+      padding: 12px 10px;
+      color: #fff;
+      background: linear-gradient(115deg, #237bc0 0%, #0b3568 100%);
+      text-align: center;
+      font-size: clamp(14px, 1.55vw, 23px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: .25px;
+    }
+
+    .category ul {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      list-style: none;
+      margin: 0;
+      padding: 12px 18px 16px;
+    }
+
+    .category ul::-webkit-scrollbar {
+      width: 7px;
+    }
+    .category ul::-webkit-scrollbar-track {
+      background: #f0f7ff;
+    }
+    .category ul::-webkit-scrollbar-thumb {
+      background: #9ac7ef;
+      border-radius: 999px;
+    }
+    .category ul::-webkit-scrollbar-thumb:hover {
+      background: #5ca2e0;
+    }
+
+    .category li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      margin: 0 0 8px;
+      padding: 6px 8px;
+      border-bottom: 1px solid #dceafa;
+      color: #102f54;
+      font-size: clamp(14px, 1.3vw, 19px);
+      font-weight: 700;
+    }
+
+    .category li label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .topic-checkbox {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-icon {
+      display: inline-flex;
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #075a9e;
+      background: #d9edff;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .bottom-bar {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .primary-bottom-btn {
+      padding: 12px 32px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 999px;
+      background: linear-gradient(115deg, #237bc0 0%, #0b3568 100%);
+      color: #fff;
+      font-size: clamp(14px, 1.3vw, 18px);
+      font-weight: 800;
+      letter-spacing: .4px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(13, 55, 101, .28);
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .primary-bottom-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #5b789b;
+      font-weight: 600;
+      padding: 20px 0;
+    }
+
+    .error {
+      margin-top: 12px;
+      padding: 10px 16px;
+      color: #9b1717;
+      background: #fff;
+      border: 1px solid #f3bcbc;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .poster {
+        aspect-ratio: auto;
+        min-height: 100vh;
+        background-size: cover;
+      }
+      .content {
+        position: relative;
+        padding: 28px 5% 40px;
+      }
+      .spacer { display: none; }
+      .top-bar { justify-content: center; }
+      .top-controls { justify-content: center; width: 100%; }
+      .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 26px;
+      }
+      .category { height: 420px; }
+    }
+
+    @media (max-width: 580px) {
+      .poster { border-radius: 10px; }
+      .content { padding: 22px 14px 30px; }
+      h1 { width: 100%; font-size: 20px; }
+      .categories { grid-template-columns: 1fr; }
+      .category { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="content">
+      <div class="top-bar">
+        <div class="spacer"></div>
+        <h1 id="pageTitle">MY TOTAL TOPICS</h1>
+        <div class="top-controls">
+          <button class="nav-btn" id="toggleViewBtn" type="button">View 2 day moved topics</button>
+        </div>
+      </div>
+
+      <section class="categories" id="categories" aria-label="Topic categories"></section>
+
+      <div class="bottom-bar" id="bottomBar">
+        <button class="primary-bottom-btn" id="moveToTodayBtn" type="button">Move to today topic</button>
+      </div>
+
+      <p class="error" id="error" role="alert" hidden></p>
+    </div>
+  </main>
+
+  <script>
+    const MAIN_JSON_PATH = "./main_topics.json";
+    const TODAY_JSON_PATH = "./today_context.json";
+
+    let mainData = { categories: [] };
+    let todayData = { categories: [] };
+    let currentView = "main"; // "main" | "today"
+
+    const pageTitle = document.getElementById("pageTitle");
+    const categoriesContainer = document.getElementById("categories");
+    const bottomBar = document.getElementById("bottomBar");
+    const moveToTodayBtn = document.getElementById("moveToTodayBtn");
+    const errorBox = document.getElementById("error");
+    const toggleViewBtn = document.getElementById("toggleViewBtn");
+
+    function showError(msg) {
+      errorBox.hidden = false;
+      errorBox.textContent = msg;
+    }
+
+    function clearError() {
+      errorBox.hidden = true;
+      errorBox.textContent = "";
+    }
+
+    async function fetchJsonFile(path) {
+      const response = await fetch(path, { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`Could not load ${path} (${response.status})`);
+      }
+      const text = await response.text();
+      if (!text.trim()) {
+        return { categories: [] };
+      }
+      const parsed = JSON.parse(text);
+      if (!Array.isArray(parsed.categories)) {
+        return { categories: [] };
+      }
+      return parsed;
+    }
+
+    function downloadJson(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function init() {
+      clearError();
+      try {
+        [mainData, todayData] = await Promise.all([
+          fetchJsonFile(MAIN_JSON_PATH),
+          fetchJsonFile(TODAY_JSON_PATH)
+        ]);
+        renderCurrentView();
+      } catch (err) {
+        showError(
+          err.message +
+          " — Serve this folder over a local web server so ./main_topics.json and ./today_context.json can be read directly."
+        );
+      }
+    }
+
+    function renderCurrentView() {
+      clearError();
+      categoriesContainer.innerHTML = "";
+
+      const activeData = currentView === "main" ? mainData : todayData;
+      pageTitle.textContent = currentView === "main" ? "MY TOTAL TOPICS" : "2 DAY MOVED TOPICS";
+      toggleViewBtn.textContent = currentView === "main" ? "View 2 day moved topics" : "Back to Main Topics";
+      bottomBar.hidden = currentView !== "main";
+
+      if (!activeData.categories || activeData.categories.length === 0) {
+        categoriesContainer.innerHTML = `
+          <div class="category" style="grid-column: 1 / -1; padding: 24px; justify-content: center;">
+            <p class="empty-msg">No topics in ${currentView === "main" ? "main_topics.json" : "today_context.json"}.</p>
+          </div>
+        `;
+        return;
+      }
+
+      activeData.categories.forEach((category, catIndex) => {
+        const card = document.createElement("article");
+        card.className = "category";
+
+        const heading = document.createElement("h2");
+        heading.textContent = category.name ?? "UNTITLED CATEGORY";
+        card.appendChild(heading);
+
+        const list = document.createElement("ul");
+        const items = category.items ?? [];
+
+        if (items.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "empty-msg";
+          emptyLi.textContent = "No topics in this category.";
+          list.appendChild(emptyLi);
+        } else {
+          items.forEach(item => {
+            const row = document.createElement("li");
+
+            if (currentView === "main") {
+              const label = document.createElement("label");
+
+              const checkbox = document.createElement("input");
+              checkbox.type = "checkbox";
+              checkbox.className = "topic-checkbox";
+              checkbox.dataset.catIndex = catIndex;
+              checkbox.value = item;
+
+              const icon = document.createElement("span");
+              icon.className = "item-icon";
+              icon.setAttribute("aria-hidden", "true");
+              icon.textContent = "▤";
+
+              const text = document.createElement("span");
+              text.textContent = item;
+
+              label.append(checkbox, icon, text);
+              row.appendChild(label);
+            } else {
+              const icon = document.createElement("span");
+              icon.className = "item-icon";
+              icon.setAttribute("aria-hidden", "true");
+              icon.textContent = "✓";
+
+              const text = document.createElement("span");
+              text.textContent = item;
+
+              row.append(icon, text);
+            }
+
+            list.appendChild(row);
+          });
+        }
+
+        card.appendChild(list);
+        categoriesContainer.appendChild(card);
+      });
+    }
+
+    function copySelectedToToday() {
+      clearError();
+      const checkedBoxes = Array.from(categoriesContainer.querySelectorAll(".topic-checkbox:checked"));
+
+      if (checkedBoxes.length === 0) {
+        showError("Select at least one topic before clicking Move to today topic.");
+        return;
+      }
+
+      const selectionsByCategory = new Map();
+      checkedBoxes.forEach(cb => {
+        const catIndex = Number(cb.dataset.catIndex);
+        if (!selectionsByCategory.has(catIndex)) {
+          selectionsByCategory.set(catIndex, []);
+        }
+        selectionsByCategory.get(catIndex).push(cb.value);
+      });
+
+      let addedCount = 0;
+
+      selectionsByCategory.forEach((selectedTopics, catIndex) => {
+        const sourceCategory = mainData.categories[catIndex];
+        if (!sourceCategory) return;
+
+        let targetCategory = todayData.categories.find(
+          c => (c.name || "").trim().toLowerCase() === (sourceCategory.name || "").trim().toLowerCase()
+        );
+
+        if (!targetCategory) {
+          targetCategory = {
+            name: sourceCategory.name,
+            items: []
+          };
+          todayData.categories.push(targetCategory);
+        }
+
+        if (!Array.isArray(targetCategory.items)) {
+          targetCategory.items = [];
+        }
+
+        selectedTopics.forEach(topic => {
+          const alreadyExists = targetCategory.items.some(
+            existing => String(existing).trim().toLowerCase() === String(topic).trim().toLowerCase()
+          );
+          if (!alreadyExists) {
+            targetCategory.items.push(topic);
+            addedCount++;
+          }
+        });
+
+        // Intentionally NOT removing items from mainData so topics stay in main_topics.json
+      });
+
+      if (addedCount > 0) {
+        downloadJson("today_context.json", todayData);
+      }
+
+      renderCurrentView();
+    }
+
+    moveToTodayBtn.addEventListener("click", copySelectedToToday);
+
+    toggleViewBtn.addEventListener("click", () => {
+      currentView = currentView === "main" ? "today" : "main";
+      renderCurrentView();
+    });
+
+    init();
+  </script>
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Total Topics</title>
+  <style>
+    :root {
+      --navy: #0c3768;
+      --blue: #1768ad;
+      --ink: #102f54;
+      --pale-blue: #e8f3ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(8px, 2vw, 24px);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #eaf4ff;
+    }
+
+    /* The supplied reference image is the actual base artwork for this page. */
+    .poster {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 1648px);
+      aspect-ratio: 1648 / 927;
+      min-height: 650px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: url("./abc.jpg") center / 100% 100% no-repeat;
+      border-radius: 14px;
+      box-shadow: 0 16px 42px rgba(20, 57, 98, .18);
+    }
+
+    /* Fade the base artwork so the live HTML content remains clear and readable. */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 255, 255, .40);
+    }
+
+    .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 7.4% 5.4% 7%;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 9px 28px 11px;
+      color: #fff;
+      background: linear-gradient(110deg, #247bc1, #0b3567 78%);
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(13, 55, 101, .24);
+      text-align: center;
+      font-size: clamp(19px, 2.7vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.18);
+    }
+
+    .categories {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.4%;
+      margin-top: 5.2%;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .category {
+      min-width: 0;
+      overflow: hidden;
+      border: 2px solid #77b7ed;
+      border-radius: 17px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 8px 20px rgba(19, 65, 112, .20);
+    }
+
+    .category h2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 22%;
+      margin: 0;
+      padding: 12px 10px;
+      color: #fff;
+      background: linear-gradient(115deg, #237bc0 0%, #0b3568 100%);
+      text-align: center;
+      font-size: clamp(14px, 1.65vw, 25px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: .25px;
+    }
+
+    .category ul {
+      list-style: none;
+      margin: 0;
+      padding: 5% 8% 7%;
+    }
+
+    .category li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      margin: 0 0 10px;
+      padding: 7px 9px;
+      border-bottom: 1px solid #dceafa;
+      color: #102f54;
+      font-size: clamp(14px, 1.4vw, 21px);
+      font-weight: 700;
+    }
+
+    .item-icon {
+      display: inline-flex;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #075a9e;
+      background: #d9edff;
+      font-size: 20px;
+    }
+
+    .error {
+      padding: 10px 14px;
+      color: #9b1717;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .poster {
+        aspect-ratio: auto;
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+      }
+      .content {
+        position: relative;
+        padding: 38px 5% 45px;
+      }
+      h1 { font-size: clamp(20px, 4vw, 30px); }
+      .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 34px;
+      }
+      .category { min-height: 300px; }
+      .category h2 { min-height: 76px; font-size: 18px; }
+      .category li { font-size: 16px; }
+    }
+
+    @media (max-width: 580px) {
+      .poster { min-height: 100vh; border-radius: 10px; }
+      .content { padding: 28px 16px 34px; }
+      h1 { width: 100%; padding: 12px 10px; letter-spacing: .5px; }
+      .categories { grid-template-columns: 1fr; margin-top: 25px; gap: 16px; }
+      .category { min-height: 0; }
+      .category h2 { min-height: 64px; }
+      .category ul { padding: 12px 16px 16px; }
+      .category li { min-height: 52px; margin-bottom: 5px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .category { transition: transform .2s ease, box-shadow .2s ease; }
+      .category:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 26px rgba(19, 65, 112, .25);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <div class="content">
+      <h1>MY TOTAL TOPICS</h1>
+      <section class="categories" id="categories" aria-label="Topic categories"></section>
+      <p class="error" id="error" role="alert" hidden></p>
+    </div>
+  </main>
+
+  <script>
+    async function loadTopics() {
+      const container = document.getElementById("categories");
+      const error = document.getElementById("error");
+
+      try {
+        const response = await fetch("./topics.json");
+        if (!response.ok) {
+          throw new Error(`Could not load topics.json (${response.status})`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data.categories)) {
+          throw new Error('JSON must contain a "categories" array.');
+        }
+
+        data.categories.forEach(category => {
+          const card = document.createElement("article");
+          card.className = "category";
+
+          const heading = document.createElement("h2");
+          heading.textContent = category.name ?? "UNTITLED CATEGORY";
+          card.appendChild(heading);
+
+          const list = document.createElement("ul");
+          (category.items ?? []).forEach(item => {
+            const row = document.createElement("li");
+            const icon = document.createElement("span");
+            icon.className = "item-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = "▤";
+
+            const text = document.createElement("span");
+            text.textContent = item;
+
+            row.append(icon, text);
+            list.appendChild(row);
+          });
+
+          card.appendChild(list);
+          container.appendChild(card);
+        });
+      } catch (err) {
+        error.hidden = false;
+        error.textContent = err.message +
+          " — Run this project using a local web server (see README.txt).";
+      }
+    }
+
+    loadTopics();
+  </script>
+</body>
+</html> -->
