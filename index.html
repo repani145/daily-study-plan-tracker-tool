@@ -113,9 +113,9 @@
     .categories {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.4%;
-      margin-top: 3%;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.4%;
+      margin-top: 2%;
       flex: 1;
       min-height: 0;
     }
@@ -619,9 +619,9 @@
         });
       });
 
-      if (addedCount > 0) {
-        downloadJson("today_context.json", todayData);
-      }
+      // if (addedCount > 0) {
+      //   downloadJson("today_context.json", todayData);
+      // }
 
       renderCurrentView();
     }
