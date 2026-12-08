@@ -3,28 +3,45 @@
     {
       "name": "JUST-REVISE",
       "items": [
-        "ITEM-1",
-        "ITEM3",
-        "ITEM2",
-        "ITEM4"
+        "Python",
+        "mysql",
+        "Linux",
+        "docker",
+        "kubernetes",
+        "aws",
+        "Jenkins",
+        "github actions",
+        "sonarQube"
       ]
     },
     {
-      "name": "CATEGORY-B",
+      "name": "LONG-BACK-REVISE",
       "items": [
-        "ITEM-1",
-        "ITEM3",
-        "ITEM2",
-        "ITEM4"
+        "GIT",
+        "flask",
+        "FastApi",
+        "Django",
+        "JavaScript",
+        "React Js",
+        "Prompt Engineering",
+        "RAG"
       ]
     },
     {
-      "name": "CATEGORY-C",
+      "name": "LONG-TIME-TAKEN-REVISE",
       "items": [
-        "ITEM-1",
-        "ITEM3",
-        "ITEM2",
-        "ITEM4"
+        "Data analysis",
+        "Data Science",
+        "Machine Learning",
+        "Deep Learning",
+        "Natural Language Processing"
+      ]
+    },
+    {
+      "name": "small topics",
+      "items": [
+        "pandas",
+        "numpy"        
       ]
     }
   ]
